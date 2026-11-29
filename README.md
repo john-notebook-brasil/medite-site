@@ -13,7 +13,7 @@ Abra `index.html` no navegador (ou rode `python -m http.server` nesta pasta).
 
 ## Logo e compartilhamento
 - Logo oficial (original, sem alteração): `assets/img/medite-logo.png`. Derivados (favicon, ícones, imagem 1200×630 para WhatsApp/redes) saem dele sem alterar a composição.
-- As metas `og:url`/`og:image` e `twitter:image` em `index.html` assumem o endereço `https://john-notebook-brasil.github.io/medite-site/`; ajuste se o endereço público for outro.
+- As metas `og:url`/`og:image` e `twitter:image` em `index.html` assumem o endereço `https://mediteapp.com/`; ajuste se o endereço público for outro.
 
 ## Ativar depois, com autorização
 - **Vídeo real:** coloque o MP4 em `assets/video/` e preencha `video.src` em `config.js`; ajuste os tempos dos capítulos.
