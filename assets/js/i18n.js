@@ -261,6 +261,7 @@ Object.assign(translations,{
  "O aplicativo é preparado para distribuição gratuita. O instalador deve ser obtido exclusivamente pelo endereço de download indicado no site oficial, acompanhado de hash SHA-256 para verificação de integridade.":"The app is prepared for free distribution. Download the installer only from the official website's stated address, with a SHA-256 checksum for integrity verification.",
  "O aplicativo é preparado para distribuição gratuita. Quando o download estiver disponível, obtenha o instalador exclusivamente pelo endereço indicado no site oficial, acompanhado de hash SHA-256 para verificação de integridade.":"The app is being prepared for free distribution. When downloads are available, obtain installers only from the official website and verify the accompanying SHA-256 checksum."
 });
+Object.assign(translations,{"O Medite é gratuito para Windows, em português e inglês, sem cadastro e sem publicidade. Consulte a versão disponível na Microsoft Store.":"Medite is free for Windows, in Portuguese and English, without registration or advertising. Check the available version on the Microsoft Store.","Microsoft Store · Windows x64":"Microsoft Store · Windows x64","Abrir na Microsoft Store":"Open in Microsoft Store","Instale e receba atualizações pela Microsoft Store.":"Install and receive updates through the Microsoft Store.","O Medite exige Windows 10 ou 11 de 64 bits. Consulte os requisitos na Microsoft Store.":"Medite requires 64-bit Windows 10 or 11. Check the requirements on the Microsoft Store.","Como instalar com segurança":"How to install safely","Em caso de dúvida, entre em contato com o suporte.":"If in doubt, contact support."});
 function clean(s){return String(s).replace(/\s+/g,' ').trim()}
 function textTranslate(t){
  var key=clean(t), r=translations[key];
@@ -300,8 +301,6 @@ document.querySelector('meta[name="description"]')?.setAttribute('content','Medi
 document.querySelector('meta[property="og:locale"]')?.setAttribute('content','en_US');
 document.querySelector('meta[property="og:title"]')?.setAttribute('content','Medite — A moment with God');
 document.querySelector('meta[property="og:description"]')?.setAttribute('content','Free Christian app for Windows with offline Bible reading and daily moments of reflection.');
-var dl=window.MEDITE_SITE_CONFIG&&window.MEDITE_SITE_CONFIG.download;
-if(dl&&dl.aprovado===true){var b=document.querySelector('#medite-download-button');if(b&&b.tagName==='A')b.textContent='Download Medite '+dl.versao+' for Windows'}
 var observer=new MutationObserver(function(mutations){
  var pending=new Set();mutations.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)pending.add(n);else if(n.nodeType===3&&n.parentElement)pending.add(n.parentElement)})});
  observer.disconnect();pending.forEach(translate);observer.observe(document.body,{childList:true,subtree:true});
