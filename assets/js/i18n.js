@@ -261,6 +261,7 @@ Object.assign(translations,{
  "O aplicativo é preparado para distribuição gratuita. O instalador deve ser obtido exclusivamente pelo endereço de download indicado no site oficial, acompanhado de hash SHA-256 para verificação de integridade.":"The app is prepared for free distribution. Download the installer only from the official website's stated address, with a SHA-256 checksum for integrity verification.",
  "O aplicativo é preparado para distribuição gratuita. Quando o download estiver disponível, obtenha o instalador exclusivamente pelo endereço indicado no site oficial, acompanhado de hash SHA-256 para verificação de integridade.":"The app is being prepared for free distribution. When downloads are available, obtain installers only from the official website and verify the accompanying SHA-256 checksum."
 });
+Object.assign(translations,{"Obtenha o Medite gratuitamente pela Microsoft Store. Consulte na loja a versão disponível para Windows.":"Get Medite for free through the Microsoft Store. Check the Store for the available Windows version.","A instalação e as atualizações são realizadas pela Microsoft Store.":"Installation and updates are handled through the Microsoft Store.","Abrir na Microsoft Store":"Open in Microsoft Store","Distribuição pela Microsoft Store":"Distributed through the Microsoft Store","Como instalar o Medite":"How to install Medite","Abra a página oficial do Medite na Microsoft Store e siga as instruções da loja.":"Open the official Medite page in the Microsoft Store and follow the Store instructions."});
 function clean(s){return String(s).replace(/\s+/g,' ').trim()}
 function textTranslate(t){
  var key=clean(t), r=translations[key];
@@ -301,7 +302,7 @@ document.querySelector('meta[property="og:locale"]')?.setAttribute('content','en
 document.querySelector('meta[property="og:title"]')?.setAttribute('content','Medite — A moment with God');
 document.querySelector('meta[property="og:description"]')?.setAttribute('content','Free Christian app for Windows with offline Bible reading and daily moments of reflection.');
 var dl=window.MEDITE_SITE_CONFIG&&window.MEDITE_SITE_CONFIG.download;
-if(dl&&dl.aprovado===true){var b=document.querySelector('#medite-download-button');if(b&&b.tagName==='A')b.textContent='Download Medite '+dl.versao+' for Windows'}
+if(dl&&dl.canal==='microsoft-store'){var b=document.querySelector('#medite-download-button');if(b&&b.tagName==='A')b.textContent='Open in Microsoft Store'}
 var observer=new MutationObserver(function(mutations){
  var pending=new Set();mutations.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)pending.add(n);else if(n.nodeType===3&&n.parentElement)pending.add(n.parentElement)})});
  observer.disconnect();pending.forEach(translate);observer.observe(document.body,{childList:true,subtree:true});
