@@ -5,6 +5,7 @@
 'use strict';
 var $ = function (s) { return document.querySelector(s); };
 var cfg = (window.MEDITE_SITE_CONFIG || {}).pix || {};
+var EN = document.documentElement.lang === 'en-US';
 /* The public configuration accepts only random Pix keys (EVP UUID), not CPF/email/phone. */
 function normalizedRandomKey(value) {
   var key = String(value || '').trim().toLowerCase();
@@ -64,11 +65,11 @@ function choose(card, focus) {
   });
   if (focus) card.focus();
   var valor = Number(card.dataset.valor), rotulo = 'R$ ' + valor.toFixed(2).replace('.', ',');
-  $('#pixValor').textContent = rotulo + ' · ' + card.dataset.nome;
+  $('#pixValor').textContent = rotulo + ' · ' + (EN ? ({'Abraão':'Abraham','Moisés':'Moses','Davi':'David','Maria':'Mary','Paulo':'Paul'}[card.dataset.nome] || card.dataset.nome) : card.dataset.nome);
   var payload = ativo ? brcode(valor) : 'MEDITE - DEMONSTRACAO - SEM VALOR DE PAGAMENTO - ' + rotulo;
-  code.value = ativo ? payload : 'MODO DEMONSTRAÇÃO — o código PIX Copia e Cola de ' + rotulo + ' aparecerá aqui após a ativação autorizada. Este texto não realiza pagamentos.';
+  code.value = ativo ? payload : EN ? 'DEMONSTRATION — the Pix copy-and-paste code for ' + rotulo + ' will appear here after authorized activation. This text cannot make payments.' : 'MODO DEMONSTRAÇÃO — o código PIX Copia e Cola de ' + rotulo + ' aparecerá aqui após a ativação autorizada. Este texto não realiza pagamentos.';
   drawQR($('#pixCanvas'), payload);
-  $('#pixCanvas').setAttribute('aria-label', ativo ? 'QR Code PIX de ' + rotulo : 'QR Code de demonstração, sem valor de pagamento');
+  $('#pixCanvas').setAttribute('aria-label', EN ? (ativo ? 'Pix QR code for ' + rotulo : 'Demo QR code, not valid for payment') : (ativo ? 'QR Code PIX de ' + rotulo : 'QR Code de demonstração, sem valor de pagamento'));
   status.textContent = '';
   box.hidden = false;
   // Após selecionar um avatar, mostrar a área PIX na tela (desktop e celular).
