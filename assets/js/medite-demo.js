@@ -10,6 +10,7 @@ var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- Dados (adaptações demonstrativas em português) ---------- */
 var verses = D.verses;
+var EN = document.documentElement.lang === 'en-US';
 var TABS = ['Ouvir', 'Bíblia', 'Anotações', 'Ajustes'];
 var NOTE_MAX = 300;
 function avatarFor(v) { // personagem de cada versículo
@@ -63,7 +64,7 @@ function css(r) { return 'left:' + r.x + 'px;top:' + r.y + 'px;width:' + r.width
 /* ---------- Estado ---------- */
 var WORK = { x: 0, y: 0, width: 1536, height: 816 };          // 1536×864 menos barra de tarefas (48)
 var CIRCLE = { x: 1392, y: 672, width: 144, height: 144 };     // janela do círculo 96a (144×144), canto inferior direito
-var DEFAULT_PREFS = { interval: 3, quietStart: '22:00', quietEnd: '07:00', paused: false, language: 'pt', version: 'PT-BR' };
+var DEFAULT_PREFS = { interval: 3, quietStart: '22:00', quietEnd: '07:00', paused: false, language: EN ? 'en' : 'pt', version: EN ? 'EN-US' : 'PT-BR' };
 var st = {
   open: false, tab: null, verseIndex: 4, library: null, pose: 'parado', pulse: false,
   speaking: false, rate: 1, notes: [], prefs: Object.assign({}, DEFAULT_PREFS),
@@ -168,9 +169,9 @@ function step(d) {
   var p = pageHost.querySelector('.f2-reading-passage'); if (p) p.classList.add('f2-reading-passage-exit');
   timers.fade = setTimeout(function () { timers.fade = 0; commit(); }, 180);
 }
-function waMessage(v) { return ['Medite nesse texto.', '', v.text.split(/\r?\n/).map(function (l) { return '> ' + l; }).join('\n'), '', ref(v) + ' · PT-BR (demonstração)'].join('\n'); }
+function waMessage(v) { return [EN ? 'Meditate on this passage.' : 'Medite nesse texto.', '', v.text.split(/\r?\n/).map(function (l) { return '> ' + l; }).join('\n'), '', ref(v) + (EN ? ' · EN-US (demo paraphrase)' : ' · PT-BR (demonstração)')].join('\n'); }
 function copyVerse() {
-  var v = readingVerse(), txt = v.text + '\n' + ref(v) + ' · PT-BR (demonstração)\nMedite nesse texto.';
+  var v = readingVerse(), txt = v.text + '\n' + ref(v) + (EN ? ' · EN-US (demo paraphrase)\nMeditate on this passage.' : ' · PT-BR (demonstração)\nMedite nesse texto.');
   var ok = function () { st.copied = true; st.feedback = 'Versículo copiado.'; renderPage(); clearTimeout(timers.copy); timers.copy = setTimeout(function () { st.copied = false; if (st.open) renderPage(); }, 2000); };
   try { navigator.clipboard.writeText(txt).then(ok, function () { st.feedback = 'Não foi possível copiar o versículo.'; renderPage(); }); }
   catch (e) { st.feedback = 'Não foi possível copiar o versículo.'; renderPage(); }
@@ -218,7 +219,7 @@ function bindPage() {
     el.addEventListener('change', function () {
       var k = el.dataset.pref;
       st.draft[k] = el.type === 'checkbox' ? el.checked : k === 'interval' ? +el.value : el.value;
-      if (k === 'language') st.draft.version = 'PT-BR';
+      if (k === 'language') st.draft.version = EN ? 'EN-US' : 'PT-BR';
       st.settingsMsg = ''; if (k === 'language') renderPage(); else { var m = pageHost.querySelector('.f2-settings-status'); if (m) m.textContent = ''; }
     });
   });
@@ -243,15 +244,15 @@ function listenHTML() {
 }
 var speechGen = 0;
 function pickVoice() { // voz local em português brasileiro
-  var vs = window.speechSynthesis.getVoices().filter(function (v) { return v.localService && v.lang.toLowerCase().indexOf('pt') === 0; });
-  return vs.filter(function (v) { return v.lang.toLowerCase() === 'pt-br'; })[0] || vs[0];
+  var vs = window.speechSynthesis.getVoices().filter(function (v) { return v.localService && v.lang.toLowerCase().indexOf(EN ? 'en' : 'pt') === 0; });
+  return vs.filter(function (v) { return v.lang.toLowerCase() === (EN ? 'en-us' : 'pt-br'); })[0] || vs[0];
 }
 function play() {
   stopSpeech();
   if (!('speechSynthesis' in window)) { st.listenNotice = 'Leitura em voz alta não disponível neste navegador.'; renderPage(); return; }
   var go = function () {
     var voice = pickVoice();
-    if (!voice) { st.listenNotice = 'Nenhuma voz local em português brasileiro neste dispositivo. No Windows, o Medite usa as vozes instaladas no sistema.'; renderPage(); return; }
+    if (!voice) { st.listenNotice = EN ? 'No local English voice is available on this device. On Windows, Medite uses installed system voices.' : 'Nenhuma voz local em português brasileiro neste dispositivo. No Windows, o Medite usa as vozes instaladas no sistema.'; renderPage(); return; }
     var gen = ++speechGen, u = new SpeechSynthesisUtterance(readingVerse().text);
     u.lang = voice.lang; u.voice = voice; u.rate = st.rate; u.pitch = 1;
     u.onend = u.onerror = function () { if (gen === speechGen) { st.speaking = false; setPose('parado'); if (st.open && st.tab === 0) renderPage(); } };
@@ -304,7 +305,7 @@ function notesHTML() {
     '<div class="f2-notes-history" aria-label="Histórico do versículo"><h3>Minhas anotações <span>(' + list.length + ')</span></h3>' +
     (list.length ? '' : '<p class="f2-notes-empty">Nenhuma anotação para este versículo.</p>') +
     list.map(function (n) {
-      return '<article class="f2-notes-item"><p>' + esc(n.text) + '</p><div class="f2-notes-item-actions"><span>' + new Date(n.createdAt).toLocaleDateString('pt-BR') + '</span>' +
+      return '<article class="f2-notes-item"><p>' + esc(n.text) + '</p><div class="f2-notes-item-actions"><span>' + new Date(n.createdAt).toLocaleDateString(EN ? 'en-US' : 'pt-BR') + '</span>' +
         (st.pendingDelete === n.id ? '<span>Excluir definitivamente?</span><button type="button" data-act="note-confirm" data-id="' + n.id + '">Confirmar</button><button type="button" data-act="note-cancel">Cancelar</button>'
           : '<button type="button" data-act="note-del" data-id="' + n.id + '">Excluir</button>') + '</div></article>';
     }).join('') + '</div>' +
@@ -332,7 +333,7 @@ function settingsHTML() {
     '<div class="f2-settings-times"><label class="f2-settings-field">Silêncio começa<input data-pref="quietStart" aria-label="Início do período de silêncio" type="time" value="' + d.quietStart + '"></label>' +
     '<label class="f2-settings-field">Silêncio termina<input data-pref="quietEnd" aria-label="Fim do período de silêncio" type="time" value="' + d.quietEnd + '"></label></div>' +
     '<p class="f2-settings-hint">Horários iguais desativam o período de silêncio.</p>' +
-    '<label class="f2-settings-field">Idioma de leitura<select data-pref="language" aria-label="Idioma"><option value="pt"' + sel('pt', d.language) + '>Português (Brasil)</option></select></label>' +
+    '<label class="f2-settings-field">Idioma de leitura<select data-pref="language" aria-label="Idioma"><option value="' + (EN ? 'en' : 'pt') + '" selected>' + (EN ? 'English (United States)' : 'Português (Brasil)') + '</option></select></label>' +
     '<p class="f2-settings-hint">Textos ilustrativos em português (adaptação demonstrativa). Não constituem reprodução da Bíblia Livre.</p>' +
     '<button type="button" class="f2-settings-save" data-act="settings-save">Salvar preferências</button>' +
     '<p class="f2-settings-status" role="status">' + esc(st.settingsMsg || '') + '</p>' +
@@ -407,11 +408,11 @@ var SCENES = [
   { label: 'Meditação', dur: 5000, cap: '<strong>Abrir a meditação.</strong> Um clique no avatar abre a página com o versículo, a referência e as ações Anterior, Próximo, Copiar e WhatsApp.',
     acts: [[0, function () { reset(false); }], [450, function () { openPage(); }], [3000, function () { step(1); }], [4100, function () { step(-1); }]] },
   { label: 'Bíblia', dur: 6500, cap: '<strong>Bíblia.</strong> Na gaveta roxa, escolha livro, capítulo e versículo e leia na página principal. O botão dourado “Meditação” volta ao versículo do dia.',
-    acts: [[0, function () { reset(true); }], [600, function () { selectTab(1); }], [1900, function () { bibleChange('book', 'Salmos'); }], [3100, function () { bibleChange('chapter', '27'); }], [4500, function () { var v = bibleSelected(); if (v) { st.library = v; renderPage(); } }]] },
+    acts: [[0, function () { reset(true); }], [600, function () { selectTab(1); }], [1900, function () { bibleChange('book', EN ? 'Psalms' : 'Salmos'); }], [3100, function () { bibleChange('chapter', '27'); }], [4500, function () { var v = bibleSelected(); if (v) { st.library = v; renderPage(); } }]] },
   { label: 'Ouvir', dur: 4500, cap: '<strong>Ouvir.</strong> O versículo é lido em voz alta com a voz instalada no Windows, sem internet. Toque em “Ouvir versículo” para escutar com a voz do seu dispositivo.',
     acts: [[0, function () { reset(true); }], [600, function () { selectTab(0); }]] },
   { label: 'Anotações', dur: 6000, cap: '<strong>Anotações.</strong> Registre sua reflexão sobre o versículo; ela fica somente no seu computador. (Texto fictício de demonstração.)',
-    acts: [[0, function () { reset(true); }], [600, function () { selectTab(2); }], [1000, function () { typeInto('Coragem para hoje: Deus está comigo em cada tarefa.', 2200)(); }], [4200, function () { saveNote(); }]] },
+    acts: [[0, function () { reset(true); }], [600, function () { selectTab(2); }], [1000, function () { typeInto(EN ? 'Courage for today: God is with me in every task.' : 'Coragem para hoje: Deus está comigo em cada tarefa.', 2200)(); }], [4200, function () { saveNote(); }]] },
   { label: 'Ajustes', dur: 4500, cap: '<strong>Ajustes.</strong> Frequência dos lembretes, pausa, período de silêncio e idioma de leitura. Os lembretes automáticos ainda estão em validação.',
     acts: [[0, function () { reset(true); }], [600, function () { selectTab(3); }]] },
   { label: 'Encerramento', dur: 4000, cap: '<strong>Medite.</strong> Fechou, voltou ao trabalho: o avatar continua ali, pronto para o próximo momento com Deus.',

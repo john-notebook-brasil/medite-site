@@ -14,7 +14,9 @@ el.classList.toggle('active',selected);
 if(!selected){var url=new URL(el.href);url.hash=location.hash||'#inicio';el.href=url.pathname+url.search+url.hash}
 });
 if(language!=='en')return;
+document.querySelectorAll('[data-purpose-link]').forEach(function(el){el.href='/en/purpose/'});
 var translations={
+ "Nosso propósito": "Our purpose",
  "Pular para o conteúdo": "Skip to content",
  "Abrir menu": "Open menu",
  "Principal": "Main navigation",
@@ -262,12 +264,117 @@ Object.assign(translations,{
  "O aplicativo é preparado para distribuição gratuita. Quando o download estiver disponível, obtenha o instalador exclusivamente pelo endereço indicado no site oficial, acompanhado de hash SHA-256 para verificação de integridade.":"The app is being prepared for free distribution. When downloads are available, obtain installers only from the official website and verify the accompanying SHA-256 checksum."
 });
 Object.assign(translations,{"O Medite é gratuito para Windows, em português e inglês, sem cadastro e sem publicidade. Consulte a versão disponível na Microsoft Store.":"Medite is free for Windows, in Portuguese and English, without registration or advertising. Check the available version on the Microsoft Store.","Microsoft Store · Windows x64":"Microsoft Store · Windows x64","Abrir na Microsoft Store":"Open in Microsoft Store","Instale e receba atualizações pela Microsoft Store.":"Install and receive updates through the Microsoft Store.","O Medite exige Windows 10 ou 11 de 64 bits. Consulte os requisitos na Microsoft Store.":"Medite requires 64-bit Windows 10 or 11. Check the requirements on the Microsoft Store.","Como instalar com segurança":"How to install safely","Em caso de dúvida, entre em contato com o suporte.":"If in doubt, contact support."});
+/* Bilingual audit: additional static and dynamic strings. */
+Object.assign(translations,{
+  "Um momento com Deus,": "A moment with God,",
+  "Josué 1:9": "Joshua 1:9",
+  "Valor escolhido:": "Selected amount:",
+  "Medite — início": "Medite — home",
+  "Reprodução ilustrativa em português da interface do Medite F2, com Josué 1:9 e gaveta Ouvir aberta": "Illustrative recreation of the Medite F2 interface, with Joshua 1:9 and the Listen panel open",
+  "Captura real do Medite com a gaveta Bíblia aberta": "Actual Medite screenshot with the Bible panel open",
+  "Logo do Medite": "Medite logo",
+  "© 2026 Medite — Criado por John Robert Martins Pereira. Todos os direitos reservados sobre os elementos originais do projeto, respeitadas as licenças de terceiros.": "© 2026 Medite — Created by John Robert Martins Pereira. All rights reserved for original project materials, subject to third-party licenses.",
+  "ou WhatsApp (11) 94733-0315.": "or WhatsApp (11) 94733-0315.",
+  ". Fonte:": ". Source:",
+  "SIL Open Font License 1.1. Avisos completos de": "SIL Open Font License 1.1. Full notices for",
+  "e": "and",
+  "no site; licenças das três fontes acompanham também o pacote do aplicativo.": "on the site; licenses for all three fonts are also included with the app.",
+  ". O aplicativo converteu arquivos USFM em dados JSON offline, removendo marcações técnicas; os titulares não endossam o Medite. A conversão da edição utilizada foi comparada com a fonte VPL correspondente em 21/11/2026, sem diferenças de texto ou referências no conjunto validado. Essa conferência técnica não substitui revisão pastoral de passagens em destaque..": ". The app converted USFM files to offline JSON, removing technical markup; the rights holders do not endorse Medite. The conversion of the edition used was compared with the corresponding VPL source on November 21, 2026, with no differences in text or references in the validated dataset. This technical check does not replace pastoral review of highlighted passages.",
+  ". O nome “World English Bible” é uma marca da eBible.org; o Medite não declara endosso nem altera o texto bíblico intencionalmente. A edição usada pelo aplicativo foi comparada integralmente entre os arquivos USFM/VPL recebidos em 21/11/2026: 31.103 referências, sem divergências de texto ou referências na representação validada; cinco referências sem texto foram preservadas como na fonte. A conferência técnica não constitui revisão pastoral.": ". The name “World English Bible” is a trademark of eBible.org; Medite claims no endorsement and does not intentionally alter Scripture. The edition used in the app was fully compared across the USFM/VPL files received on November 21, 2026: 31,103 references, with no discrepancies in text or references in the validated representation; five references without text were preserved as in the source. This technical check is not a pastoral review.",
+  "Área de trabalho": "Desktop",
+  "Área de trabalho.": "Desktop.",
+  "O avatar.": "The avatar.",
+  "Abrir a meditação.": "Open the meditation.",
+  "Bíblia.": "Bible.",
+  "Ouvir.": "Listen.",
+  "Anotações.": "Notes.",
+  "Ajustes.": "Settings.",
+  "Encerramento": "Closing",
+  "Pausar apresentação": "Pause presentation",
+  "O Medite fica discretamente no canto da tela, sobre o Windows, enquanto você trabalha.": "Medite stays quietly in the corner of your Windows desktop while you work.",
+  "Um círculo de 96 px com moldura dourada e um personagem bíblico. Quando chega um novo versículo, ele acena.": "A 96-pixel circle with a golden frame and a biblical character. When a new verse arrives, the character waves.",
+  "Um clique no avatar abre a página com o versículo, a referência e as ações Anterior, Próximo, Copiar e WhatsApp.": "Click the avatar to open the verse, reference, and Previous, Next, Copy and WhatsApp actions.",
+  "Na gaveta roxa, escolha livro, capítulo e versículo e leia na página principal. O botão dourado “Meditação” volta ao versículo do dia.": "In the purple panel, choose a book, chapter and verse to read on the main page. The golden Meditation button returns to the meditation verse.",
+  "O versículo é lido em voz alta com a voz instalada no Windows, sem internet. Toque em “Ouvir versículo” para escutar com a voz do seu dispositivo.": "The verse is read aloud using a local voice, without internet. Select “Read verse aloud” to listen using a voice on your device.",
+  "Registre sua reflexão sobre o versículo; ela fica somente no seu computador. (Texto fictício de demonstração.)": "Write a reflection on the verse; it stays on your computer. (Fictional demonstration text.)",
+  "Frequência dos lembretes, pausa, período de silêncio e idioma de leitura. Os lembretes automáticos ainda estão em validação.": "Reminder frequency, pause, quiet hours and reading language. This historical demonstration does not schedule reminders.",
+  "Fechou, voltou ao trabalho: o avatar continua ali, pronto para o próximo momento com Deus.": "Close the panel and return to your work: the avatar stays ready for your next moment with God.",
+  "Medite F2 janela do circulo": "Medite F2 avatar window",
+  "Abrir pagina": "Open page",
+  "Fechar pagina": "Close page",
+  "Fechar pagina do Medite": "Close Medite page",
+  "Voltar ao último versículo de meditação": "Return to the last meditation verse",
+  "← → versículos · Esc fechar · O ouvir · B Bíblia · N anotações · A ajustes": "← → verses · Esc close · O listen · B Bible · N notes · A settings",
+  "Leitura com voz instalada no Windows, sem internet.": "Read aloud with a voice installed on Windows, without internet.",
+  "Velocidade de leitura": "Reading speed",
+  "Velocidade": "Speed",
+  "Parar leitura": "Stop reading",
+  "Reproduzindo voz local.": "Playing local voice.",
+  "Selecione Ouvir versículo para começar.": "Select Read verse aloud to begin.",
+  "Leitura em voz alta não disponível neste navegador.": "Read aloud is unavailable in this browser.",
+  "Navegar pela Bíblia": "Browse the Bible",
+  "Livro bíblico": "Bible book",
+  "Capítulo bíblico": "Bible chapter",
+  "Versículo bíblico": "Bible verse",
+  "Escolha livro, capítulo e versículo. Confirme para abrir na página principal.": "Choose a book, chapter and verse, then open it on the main page.",
+  "Ler na página principal": "Read on the main page",
+  "Anotações privadas": "Private notes",
+  "Suas anotações ficam somente neste computador.": "Your notes stay on this computer.",
+  "Escreva sua reflexão": "Write your reflection",
+  "O que esse versículo trouxe à sua reflexão?": "What did this verse bring to mind?",
+  "Caracteres utilizados": "Characters used",
+  "Histórico do versículo": "Verse history",
+  "Minhas anotações": "My notes",
+  "Nenhuma anotação para este versículo.": "No notes for this verse.",
+  "Excluir definitivamente?": "Delete permanently?",
+  "Confirmar": "Confirm",
+  "Cancelar": "Cancel",
+  "Excluir": "Delete",
+  "Anotação salva nesta demonstração.": "Note saved in this demo.",
+  "Anotação excluída desta demonstração.": "Note deleted from this demo.",
+  "Versículo copiado.": "Verse copied.",
+  "Preferências do Medite": "Medite preferences",
+  "Configure suas preferências de leitura e lembretes.": "Configure your reading and reminder preferences.",
+  "Frequência dos lembretes": "Reminder frequency",
+  "A cada 1 hora": "Every hour",
+  "A cada 3 horas": "Every 3 hours",
+  "Uma vez ao dia": "Once a day",
+  "Pausar lembretes": "Pause reminders",
+  "Silêncio começa": "Quiet hours start",
+  "Silêncio termina": "Quiet hours end",
+  "Início do período de silêncio": "Start of quiet hours",
+  "Fim do período de silêncio": "End of quiet hours",
+  "Horários iguais desativam o período de silêncio.": "Identical times disable quiet hours.",
+  "Idioma de leitura": "Reading language",
+  "Salvar preferências": "Save preferences",
+  "Informe os horários no formato HH:MM.": "Enter times in HH:MM format.",
+  "Preferências aplicadas somente nesta demonstração.": "Preferences applied only in this demonstration.",
+  "As opções de agenda ficam registradas nas preferências locais. A ativação dos lembretes automáticos da F2 e a inicialização com o Windows exigem etapa própria de integração.": "This historical browser demo does not schedule reminders or start with Windows.",
+  "Ficha Ouvir": "Listen panel",
+  "Ficha Bíblia": "Bible panel",
+  "Ficha Anotações": "Notes panel",
+  "Ficha Ajustes": "Settings panel",
+  "Recolher ficha Ouvir": "Collapse Listen panel",
+  "Recolher ficha Bíblia": "Collapse Bible panel",
+  "Recolher ficha Anotações": "Collapse Notes panel",
+  "Recolher ficha Ajustes": "Collapse Settings panel",
+  "As informações abaixo descrevem o Medite e registram testes históricos. O aplicativo está disponível na Microsoft Store. Este documento não concede licença de redistribuição, não declara marca registrada e não substitui revisão jurídica quando necessária. Itens marcados como": "The information below describes Medite and records historical tests. The app is available in the Microsoft Store. This document does not grant redistribution rights, claim trademark registration or replace legal review when needed. Items marked as",
+  "exigem confirmação do responsável pelo projeto.": "require confirmation by the project owner.",
+  "O Medite está disponível gratuitamente na Microsoft Store. Instale e receba atualizações pela loja, acessível pelo site oficial. Não desative ferramentas de segurança para executar arquivos de origem desconhecida.": "Medite is available free of charge in the Microsoft Store. Install and receive updates through the Store, accessible from the official website. Do not disable security tools to run files from unknown sources.",
+  "O Medite funciona sem conta obrigatória e mantém anotações e preferências localmente no computador. Testes históricos da versão 0.3.0 em Windows Sandbox confirmaram persistência após reinstalação e atualização sintética entre versões, sem constituir garantia de ausência de falhas em todos os equipamentos. A leitura em voz alta usa vozes instaladas no Windows. O botão WhatsApp abre um compartilhamento apenas por iniciativa do usuário; o aplicativo não envia anotações automaticamente.": "Medite works without a mandatory account and stores notes and preferences locally. Historical Windows Sandbox tests of version 0.3.0 confirmed persistence after reinstallation and a synthetic upgrade, without guaranteeing that every device is free of errors. Read aloud uses voices installed on Windows. The WhatsApp button opens sharing only at the user’s request; the app does not automatically send notes.",
+  "O site é servido pelo GitHub Pages. O provedor pode processar dados técnicos, como endereço IP, necessários para entrega e segurança do serviço, segundo sua própria política de privacidade. O projeto Medite não opera ferramentas próprias de rastreamento no site. A distribuição pública do aplicativo é realizada pela Microsoft Store, indicada na página de download.": "The website is hosted by GitHub Pages. The provider may process technical data, such as IP addresses, as needed for delivery and security under its own privacy policy. Medite operates no tracking tools of its own on the site. The app is publicly distributed through the Microsoft Store, linked on the download page."
+});
 function clean(s){return String(s).replace(/\s+/g,' ').trim()}
 function textTranslate(t){
  var key=clean(t), r=translations[key];
  if(r!==undefined)return r;
  var m=key.match(/^Etapa (\d+) de (\d+)$/);if(m)return 'Step '+m[1]+' of '+m[2];
  m=key.match(/^Versão (\d+\.\d+\.\d+) · Windows x64/);if(m)return key.replace(/^Versão/,'Version');
+ var numbered=key.match(/^(\d+\. )(.+)$/);if(numbered&&translations[numbered[2]])return numbered[1]+translations[numbered[2]];
+ if(key.indexOf('Seleção: ')===0)return 'Selection: '+key.slice('Seleção: '.length);
+ if(key.endsWith(' · PT-BR (demonstração)'))return key.replace(' · PT-BR (demonstração)',' · EN-US (demo paraphrase)');
+ if(key.endsWith('0,8×')||key==='1,0×'||key==='1,2×')return key.replace(',','.');
+ if(key.indexOf('QR Code PIX de ')===0)return 'Pix QR code for '+key.slice('QR Code PIX de '.length);
  return null;
 }
 function translate(root){
@@ -275,7 +382,7 @@ function translate(root){
  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  for(var i=0;i<nodes.length;i++){
  var n=nodes[i], parent=n.parentElement;
- if(!parent||/^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/i.test(parent.tagName))continue;
+ if(!parent||/^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/i.test(parent.tagName)||parent.closest('.f2-notes-item p'))continue;
  var original=n.nodeValue, replacement=textTranslate(original);
  if(replacement!==null){var a=original.match(/^\s*/)[0],b=original.match(/\s*$/)[0];n.nodeValue=a+replacement+b}
  }
