@@ -1,0 +1,35 @@
+/* Página inicial com as duas portas (Windows e celular) e páginas gerais. */
+.portas-hero{padding:64px 0 72px}
+.portas-copy{max-width:780px;margin:0 auto 40px;text-align:center}
+.portas-copy .lead{margin-inline:auto}
+.portas{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.porta{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:28px 26px;display:flex;flex-direction:column}
+.porta h2{font-size:clamp(26px,2.8vw,34px);margin:4px 0 10px}
+.porta p{color:var(--ink2)}
+.porta-tag{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin:18px 0 0}
+.porta-visual{height:220px;border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.porta-win{background:radial-gradient(closest-side,rgba(255,243,185,.9),rgba(233,179,77,.18) 70%,transparent),var(--bg2)}
+.porta-win img{width:120px;height:120px;border-radius:50%;padding:4px;background:var(--gold-ring,linear-gradient(#fff3b9,#a66b20));border:1px solid #70431a}
+.porta-cel{background:linear-gradient(160deg,#2c2312,#14120f);align-items:flex-start;padding-top:18px}
+.porta-cel img{width:150px;height:auto;border-radius:16px;box-shadow:0 16px 30px -12px rgba(0,0,0,.6)}
+.porta-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:14px}
+.porta-en{margin:0}
+.download-curto{padding:56px 0;background:var(--bg2)}
+@media (max-width:860px){.portas{grid-template-columns:1fr}}
+
+/* Página de escolha (/baixar/) e página do celular (/celular/) */
+.escolha{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.opcao{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:6px}
+.opcao.sugerida{border-color:var(--green);box-shadow:0 0 0 2px rgba(15,74,60,.18),var(--shadow)}
+.opcao h2{font-size:24px;margin:6px 0 2px}
+.opcao p{color:var(--ink2);margin:0 0 8px}
+.opcao .btn{margin-top:auto}
+.opcao .selo{font-size:12px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:999px;padding:3px 10px;visibility:hidden}
+.opcao.sugerida .selo{visibility:visible}
+.opcao-ico{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--bg2);font-size:30px}
+.btn-off{background:var(--bg2);color:var(--mute);border-color:var(--line);cursor:default}
+@media (max-width:820px){.escolha{grid-template-columns:1fr}}
+.prints{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory}
+.prints figure{flex:none;width:210px;margin:0;scroll-snap-align:start}
+.prints img{width:210px;height:auto;border-radius:18px;box-shadow:0 18px 34px -18px rgba(40,30,15,.55);border:1px solid var(--line)}
+.prints figcaption{font-size:13.5px;color:var(--ink2);text-align:center;margin-top:8px}

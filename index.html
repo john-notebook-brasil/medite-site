@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-title-en="Medite — A moment with God, even on your busiest days" data-desc-en="Medite is a free Christian app for Windows and Android phones, with Scripture, moments of reflection and verses to share.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Medite — Um momento com Deus, mesmo nos dias mais corridos</title>
-<meta name="description" content="Medite: aplicativo cristão gratuito para Windows, com versículos bíblicos e momentos de reflexão de forma leve e discreta.">
+<meta name="description" content="Medite: aplicativo cristão gratuito para Windows e para celular Android, com versículos bíblicos, momentos de reflexão e artes para compartilhar.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Medite">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Medite — Um momento com Deus">
-<meta property="og:description" content="Aplicativo cristão gratuito para Windows, com versículos bíblicos e momentos de reflexão de forma leve e discreta.">
+<meta property="og:description" content="Aplicativo cristão gratuito para Windows e para celular, com versículos bíblicos e momentos de reflexão.">
 <link rel="canonical" href="https://mediteapp.com/">
 <meta property="og:url" content="https://mediteapp.com/">
 <meta property="og:image" content="https://mediteapp.com/assets/img/og-medite.jpg">
@@ -19,22 +19,24 @@
 <meta property="og:image:alt" content="Logo do Medite: medalhão dourado com uma Bíblia aberta e uma cruz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Medite — Um momento com Deus">
-<meta name="twitter:description" content="Aplicativo cristão gratuito para Windows.">
+<meta name="twitter:description" content="Aplicativo cristão gratuito para Windows e para celular.">
 <meta name="twitter:image" content="https://mediteapp.com/assets/img/og-medite.jpg">
 <link rel="preload" href="assets/fonts/figtree-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/medite-f2.css">
-<link rel="stylesheet" href="assets/css/demo.css">
+<link rel="stylesheet" href="assets/css/portas.css">
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#faf8f3">
+<script>
+/* Endereços antigos da demonstração do Windows continuam funcionando. */
+(function(){function ir(){var h=location.hash;if(h==='#como-funciona'||h==='#recursos'){location.replace('/windows/'+location.search+h)}}ir();window.addEventListener('hashchange',ir)})();
+</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-
 
 <header class="site-head" id="topo">
  <div class="wrap head-row">
@@ -47,13 +49,13 @@
   </button>
   <nav id="menu" class="nav" aria-label="Principal">
    <a href="#inicio">Início</a>
-   <a href="#como-funciona">Como funciona</a>
-   <a href="#recursos">Recursos</a>
+   <a href="/windows/">Para Windows</a>
+   <a href="/celular/">Para celular</a>
    <a href="#apoie">Apoie o Medite</a>
    <a href="#sobre">Sobre</a>
    <a href="/proposito/" data-purpose-link>Nosso propósito</a>
    <a href="#contato">Contato</a>
-   <a class="nav-cta" href="#download">Baixar</a>
+   <a class="nav-cta" href="/baixar/">Baixar</a>
   </nav>
   <div class="site-languages" role="group" aria-label="Idioma do site / Site language">
    <a class="site-language" href="?lang=pt#inicio" data-site-lang="pt" lang="pt-BR" hreflang="pt-BR" aria-label="Português do Brasil" title="Português do Brasil">🇧🇷 <span>PT</span></a>
@@ -64,205 +66,45 @@
 
 <main id="conteudo">
 
-<!-- ============ APRESENTAÇÃO ============ -->
-<section class="hero" id="inicio">
- <div class="wrap hero-grid">
-  <div class="hero-copy">
-   <p class="eyebrow">Aplicativo cristão para Windows</p>
+<!-- ============ APRESENTAÇÃO E AS DUAS PORTAS ============ -->
+<section class="hero portas-hero" id="inicio">
+ <div class="wrap">
+  <div class="portas-copy">
+   <p class="eyebrow">Aplicativo cristão gratuito</p>
    <h1>Um momento com Deus, <em>mesmo nos dias mais corridos.</em></h1>
-   <p class="lead">O Medite acompanha sua rotina no Windows com versículos bíblicos, momentos de reflexão e recursos para a leitura da Palavra, de forma leve e discreta.</p>
-   <ul class="pills" aria-label="Características">
-    <li>Gratuito</li><li>Offline nas funções essenciais</li><li>Para Windows</li><li>Sem login obrigatório</li><li>Sem publicidade invasiva</li>
-   </ul>
-   <div class="hero-actions">
-    <a class="btn btn-primary" href="#como-funciona">Ver o Medite em funcionamento</a>
-    <a class="btn btn-ghost" href="#download">Baixar gratuitamente</a>
-   </div>
+   <p class="lead">O Medite leva a Palavra de Deus para a sua rotina: no computador, de forma leve e discreta, e no celular, com versículos em artes para compartilhar com quem você ama.</p>
   </div>
-  <div class="hero-visual" aria-label="Avatares originais do Medite com a moldura dourada">
-   <div class="hero-halo" aria-hidden="true"></div>
-   <figure class="hero-card">
-    <div class="hero-app-preview" role="img" aria-label="Reprodução ilustrativa em português da interface do Medite F2, com Josué 1:9 e gaveta Ouvir aberta">
-      <div class="hero-app-page">
-        <div class="hero-app-top"><span class="hero-app-tiny"><img src="assets/avatars/josue-parado-192.webp" alt="" width="26" height="26"> Josué</span><span>fechar</span></div>
-        <div class="hero-app-ref">JOSUÉ 1:9 <small>PT-BR · DEMONSTRAÇÃO</small></div>
-        <div class="hero-app-verse">Seja forte e corajoso. Não tenha medo nem desanime, pois o SENHOR, seu Deus, estará com você por onde andar.</div>
-        <div class="hero-app-italic">Medite nesse texto.</div>
-        <div class="hero-app-bottom"><span>Anterior</span><span>Próximo</span><span>Copiar</span><span>WhatsApp</span></div>
-      </div>
-      <div class="hero-app-tabs" aria-hidden="true"><span>Ouvir</span><span>Bíblia</span><span>Anotações</span><span>Ajustes</span></div>
-      <div class="hero-app-side"><div class="hero-app-side-top">Ouvir <small>Recolher</small></div><div class="hero-app-side-body"><strong>Josué 1:9</strong><p>Leitura com a voz instalada no Windows.</p><span>Ouvir versículo</span><p>Velocidade: 1,0×</p></div></div>
-      <div class="hero-app-orb"><img src="assets/avatars/josue-parado-192.webp" alt="" width="80" height="80"></div>
+  <div class="portas">
+   <article class="porta">
+    <div class="porta-visual porta-win"><img src="assets/avatars/josue-parado-192.webp" alt="" width="96" height="96"></div>
+    <p class="porta-tag">Disponível na Microsoft Store</p>
+    <h2>Medite para Windows</h2>
+    <p>Um pequeno avatar fica no canto da tela e abre a meditação quando você quiser, com a Bíblia, leitura em voz alta e anotações no seu computador.</p>
+    <div class="porta-acoes">
+     <a class="btn btn-primary" href="/windows/">Conhecer o Medite para Windows</a>
+     <a class="btn btn-ghost" href="https://apps.microsoft.com/detail/9PMD1NM1LTP3" rel="noopener">Abrir na Microsoft Store</a>
     </div>
-    <figcaption>Reprodução ilustrativa · Português brasileiro</figcaption>
-   </figure>
-   <ul class="hero-orbs" aria-hidden="true">
-    <li class="orb-mini"><img src="assets/avatars/abraao-acenando-192.webp" alt=""></li>
-    <li class="orb-mini"><img src="assets/avatars/maria-parado-192.webp" alt=""></li>
-    <li class="orb-mini"><img src="assets/avatars/davi-parado-192.webp" alt=""></li>
-    <li class="orb-mini"><img src="assets/avatars/paulo-parado-192.webp" alt=""></li>
-    <li class="orb-mini"><img src="assets/avatars/moises-acenando-192.webp" alt=""></li>
-   </ul>
-  </div>
- </div>
-</section>
-
-<!-- ============ COMO FUNCIONA ============ -->
-<section class="section demo-section" id="como-funciona" aria-labelledby="t-demo">
- <div class="wrap">
-  <header class="section-head">
-   <p class="eyebrow">Como funciona</p>
-   <h2 id="t-demo">Conheça o Medite em funcionamento</h2>
-   <p>Um pequeno avatar circular com moldura dourada fica sobre a sua área de trabalho. Clique nele e a meditação se abre; seis gavetas levam a Ouvir, Bíblia, Anotações, Presença, Ajustes e Sobre.</p>
-  </header>
-
-  <!-- Reprodução interativa -->
-  <div id="panel-repro" class="demo-panel">
-   <p class="honesty"><strong>Reprodução interativa.</strong> As telas abaixo utilizam estilos, dimensões e avatares inspirados no código real do Medite F2 (versão 0.3.0), com textos demonstrativos adaptados para português. Não é uma gravação de tela. Nesta prévia nada é salvo e nenhum lembrete é agendado.</p>
-
-   <div class="player" id="player">
-    <div class="screen-frame" id="screenFrame">
-     <div class="screen-viewport" id="viewport">
-      <div class="win-screen" id="winScreen" aria-label="Área de trabalho ilustrativa com o Medite">
-       <div class="win-wallpaper" aria-hidden="true"></div>
-       <div class="win-icons" aria-hidden="true">
-        <span class="win-icon"><i></i>Documentos</span>
-        <span class="win-icon"><i class="i2"></i>Planilha</span>
-        <span class="win-icon"><i class="i3"></i>Lixeira</span>
-       </div>
-       <div class="win-window" aria-hidden="true">
-        <div class="ww-bar"><span></span><span></span><span></span></div>
-        <div class="ww-body"><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div>
-       </div>
-       <!-- Janela véu do Medite (f2=veil) -->
-       <div id="veilHost" class="mf2-veil-host" hidden></div>
-       <!-- Janela da página do Medite (f2=page) -->
-       <div id="pageHost" class="mf2-page-host" hidden></div>
-       <!-- Janela do círculo do Medite (f2=circle) -->
-       <div id="circleHost" class="mf2-circle-host"></div>
-       <div class="spot" id="spot" aria-hidden="true"></div>
-       <div class="win-taskbar" aria-hidden="true">
-        <span class="tb-start"></span><span class="tb-search">Pesquisar</span>
-        <span class="tb-app"></span><span class="tb-app"></span><span class="tb-app"></span>
-        <span class="tb-clock">09:41<br>17/11/2026</span>
-       </div>
-      </div>
-     </div>
-     <p class="caption" id="caption" aria-live="polite"></p>
+   </article>
+   <article class="porta">
+    <div class="porta-visual porta-cel"><img src="assets/celular/01-hoje.webp" alt="Tela Hoje do Medite para celular, com o versículo do dia em arte" width="540" height="1200"></div>
+    <p class="porta-tag">Em breve no Google Play</p>
+    <h2>Medite para celular</h2>
+    <p>Um versículo por dia em artes prontas para enviar no WhatsApp, editor de artes, figurinhas, temas com personagens bíblicos e a Bíblia completa, sem cadastro.</p>
+    <p class="fine porta-en">Android app currently in Portuguese only.</p>
+    <div class="porta-acoes">
+     <a class="btn btn-primary" href="/celular/">Conhecer o Medite para celular</a>
     </div>
-
-    <div class="controls" role="group" aria-label="Controles da apresentação">
-     <div class="ctl-row">
-      <button type="button" class="ctl" id="btnPrev" aria-label="Etapa anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5l-10 7 10 7z"/></svg></button>
-      <button type="button" class="ctl ctl-main" id="btnPlay" aria-label="Iniciar apresentação"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-play"><path d="M7 4l13 8-13 8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-pause"><path d="M7 4h4v16H7zM14 4h4v16h-4z"/></svg></button>
-      <button type="button" class="ctl" id="btnNext" aria-label="Próxima etapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
-      <button type="button" class="ctl" id="btnRestart" aria-label="Reiniciar apresentação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/></svg></button>
-      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
-      <span class="ctl-time" id="stepLabel">Etapa 1 de 8</span>
-      <button type="button" class="ctl" id="btnFull" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-     </div>
-     <div class="chapters" id="chapters" role="list" aria-label="Escolha um recurso para observar"></div>
-     <p class="hint">Você também pode usar o Medite livremente: clique no avatar, nas gavetas e nos botões. Atalhos reais funcionam quando a demonstração está em foco: ← → versículos · Esc · O · B · N · A.</p>
-    </div>
-   </div>
-  </div>
-
-  <!-- Gravação real -->
-  <div id="panel-video" class="demo-panel demo-media" hidden>
-   <h3 class="demo-subtitle">Gravação real do Medite</h3>
-   <div class="video-wait" id="videoWait">
-    <img src="assets/captures/captura-real-biblia.webp" alt="Captura real do Medite com a gaveta Bíblia aberta" width="882" height="532" loading="lazy">
-    <div class="video-wait-msg">
-     <strong>Gravação autêntica em preparação</strong>
-     <p>Este espaço exibirá uma gravação contínua do Medite F2 instalado no Windows, com capítulos (avatar, meditação, Bíblia, Ouvir, Anotações, Ajustes). O player já está pronto; falta apenas o arquivo de vídeo capturado no computador real.</p>
-    </div>
-   </div>
-   <div class="video-real" id="videoReal" hidden>
-    <video id="realVideo" controls preload="none" playsinline poster="assets/captures/captura-real-biblia.webp">
-     <track kind="chapters" srclang="pt" label="Capítulos" src="assets/video/capitulos.vtt" default>
-    </video>
-    <div class="chapters" id="videoChapters" role="list" aria-label="Capítulos da gravação"></div>
-   </div>
-  </div>
-
- </div>
-</section>
-
-<!-- ============ RECURSOS ============ -->
-<section class="section" id="recursos" aria-labelledby="t-rec">
- <div class="wrap">
-  <header class="section-head">
-   <p class="eyebrow">Recursos</p>
-   <h2 id="t-rec">Tudo o que você precisa para meditar, sem distrações</h2>
-   <p>Mostramos com transparência o que já foi testado no Windows e o que ainda está em validação.</p>
-  </header>
-  <div class="legend" aria-hidden="true"><span class="st st-ok">Testado no Windows</span><span class="st st-wip">Em validação</span></div>
-  <div class="features">
-   <article class="feat">
-    <div class="feat-ico" style="--c:#c88370"><img src="assets/avatars/josue-parado-192.webp" alt="" loading="lazy"></div>
-    <h3>Meditações e versículos</h3>
-    <p>O avatar circular flutua sobre a área de trabalho. Um clique abre a página de meditação com o versículo, a referência e a tradução.</p>
-    <ul class="status"><li class="st st-ok">Avatar F2 e moldura dourada</li><li class="st st-ok">Página de meditação</li><li class="st st-ok">Anterior e Próximo</li></ul>
-   </article>
-   <article class="feat">
-    <div class="feat-ico tab" style="--l:#9067e6;--m:#7548ce;--e:#48258e">Bíblia</div>
-    <h3>Leitura e navegação bíblica</h3>
-    <p>Escolha livro, capítulo e versículo na gaveta Bíblia e leia na página principal, com retorno à meditação.</p>
-    <ul class="status"><li class="st st-ok">Gaveta Bíblia</li><li class="st st-wip">Bíblia completa em português</li><li class="st st-wip">Botão de retorno à meditação</li></ul>
-   </article>
-   <article class="feat">
-    <div class="feat-ico tab" style="--l:#4a83ec;--m:#2967df;--e:#1745a5">Ouvir</div>
-    <h3>Narração dos textos</h3>
-    <p>O versículo pode ser lido em voz alta com a voz instalada no próprio Windows, sem internet, em três velocidades.</p>
-    <ul class="status"><li class="st st-ok">Leitura com voz local</li></ul>
-   </article>
-   <article class="feat">
-    <div class="feat-ico tab" style="--l:#1aab93;--m:#098975;--e:#075546">Anotações</div>
-    <h3>Anotações pessoais</h3>
-    <p>Registre sua reflexão sobre cada versículo. As anotações ficam somente no seu computador.</p>
-    <ul class="status"><li class="st st-ok">Salvar anotação</li><li class="st st-wip">Persistência entre sessões</li></ul>
-   </article>
-   <article class="feat">
-    <div class="feat-ico share"><span>Copiar</span><span class="wa">WhatsApp</span></div>
-    <h3>Compartilhamento</h3>
-    <p>Copie o versículo ou envie pelo WhatsApp quando você quiser. Nada é compartilhado automaticamente.</p>
-    <ul class="status"><li class="st st-ok">Copiar</li><li class="st st-ok">WhatsApp iniciado por você</li></ul>
-   </article>
-   <article class="feat">
-    <div class="feat-ico tab" style="--l:#bf771c;--m:#a45d09;--e:#704006">Ajustes</div>
-    <h3>Personalização e lembretes</h3>
-    <p>Frequência dos lembretes, pausa, período de silêncio e idioma de leitura, tudo guardado no seu computador.</p>
-    <ul class="status"><li class="st st-ok">Gaveta Ajustes</li><li class="st st-wip">Lembretes automáticos</li><li class="st st-wip">Iniciar com o Windows e bandeja</li></ul>
    </article>
   </div>
  </div>
 </section>
 
-<!-- ============ DOWNLOAD ============ -->
-<section class="section download" id="download" aria-labelledby="t-dl">
- <div class="wrap dl-grid">
-  <div>
-   <p class="eyebrow">Baixar aplicativo</p>
-   <h2 id="t-dl">Gratuito para Windows</h2>
-   <p>O Medite é gratuito para Windows, em português e inglês, sem cadastro e sem publicidade. Consulte a versão disponível na Microsoft Store.</p>
-   <ul class="checks">
-    <li>Windows 64 bits (x64)</li>
-    <li>Funciona offline nas funções essenciais</li>
-    <li>Sem login, sem assinatura, sem compras dentro do app</li>
-   </ul>
-  </div>
-  <div class="dl-card">
-   <img class="dl-logo" src="assets/img/medite-logo-384.webp" alt="Logo do Medite" width="120" height="120" loading="lazy">
-   <p class="dl-name">Medite para Windows</p>
-   <p id="medite-download-version" class="dl-meta">Microsoft Store · Windows x64</p>
-   <a id="medite-download-button" class="btn btn-primary" href="https://apps.microsoft.com/detail/9PMD1NM1LTP3" rel="noopener" aria-describedby="dl-note">Abrir na Microsoft Store</a>
-   <p class="fine" id="dl-note">Instale e receba atualizações pela Microsoft Store.</p>
-   <details class="dl-help" style="margin-top:14px">
-    <summary>Como instalar com segurança</summary>
-    <p>O Medite exige Windows 10 ou 11 de 64 bits. Consulte os requisitos na Microsoft Store.</p>
-    <p>Em caso de dúvida, entre em contato com o suporte.</p>
-   </details>
-  </div>
+<!-- ============ BAIXAR ============ -->
+<section class="section download-curto" id="download" aria-labelledby="t-baixar">
+ <div class="wrap contact-box">
+  <h2 id="t-baixar">Baixar o Medite</h2>
+  <p>Escolha a versão para o seu aparelho: Windows ou celular Android.</p>
+  <p><a class="btn btn-primary" href="/baixar/">Escolher e baixar</a></p>
  </div>
 </section>
 
@@ -310,14 +152,14 @@
   <div>
    <p class="eyebrow">Sobre</p>
    <h2 id="t-sobre">Um projeto cristão, gratuito por propósito</h2>
-   <p>O Medite nasceu do desejo de lembrar a Palavra de Deus no meio do trabalho, dos estudos e das tarefas do dia. Em vez de mais uma janela disputando sua atenção, ele permanece discreto no canto da tela e se abre quando você quiser parar por um instante.</p>
-   <p>O aplicativo é e continuará gratuito. Não há assinatura, compras de avatares nem recursos bloqueados. As contribuições, totalmente voluntárias, ajudam a manter o desenvolvimento.</p>
+   <p>O Medite nasceu do desejo de lembrar a Palavra de Deus no meio do trabalho, dos estudos e das tarefas do dia. No computador, ele fica discreto no canto da tela; no celular, traz um versículo por dia para ler, meditar e compartilhar.</p>
+   <p>Os aplicativos são e continuarão gratuitos. Não há assinatura, compras nem recursos bloqueados. As contribuições, totalmente voluntárias, ajudam a manter o desenvolvimento.</p>
   </div>
   <ul class="about-points">
-   <li><strong>Privado por padrão.</strong> Sem conta, sem rastreamento; suas anotações ficam no seu computador.</li>
-   <li><strong>Offline.</strong> Versículos, leitura e voz funcionam sem internet.</li>
-   <li><strong>Discreto.</strong> Um pequeno avatar, sem janela fixa ocupando a tela.</li>
-   <li><strong>Personagens bíblicos.</strong> Quinze personagens e temas, de Abraão a João, incluindo a Cruz.</li>
+   <li><strong>Privado por padrão.</strong> Sem conta e sem rastreamento; o que é seu fica no seu aparelho.</li>
+   <li><strong>Offline.</strong> Versículos e leitura da Bíblia funcionam sem internet.</li>
+   <li><strong>Feito para compartilhar.</strong> Leve a Palavra a quem você ama, quando você quiser.</li>
+   <li><strong>Personagens bíblicos.</strong> Personagens de Abraão a João acompanham a leitura; Jesus nunca é representado em imagem.</li>
   </ul>
  </div>
 </section>
@@ -326,8 +168,8 @@
 <section class="section contact" id="contato" aria-labelledby="t-contato">
  <div class="wrap contact-box">
   <h2 id="t-contato">Contato</h2>
-  <p>Dúvidas, sugestões ou suporte? Fale com o criador do Medite, John Robert Martins Pereira.</p>
-  <p class="contact-lines"><a href="mailto:johnrobertmartins@gmail.com">johnrobertmartins@gmail.com</a> · <a href="https://wa.me/5511947330315" rel="noopener">WhatsApp (11) 94733-0315</a></p>
+  <p>Dúvidas, sugestões ou suporte? Fale com o Medite.</p>
+  <p class="contact-lines"><a href="mailto:contato@mediteapp.com">contato@mediteapp.com</a></p>
  </div>
 </section>
 </main>
@@ -344,18 +186,14 @@
    <a href="legal.html#creditos">Créditos e licenças</a>
    <a href="#contato">Suporte</a>
   </nav>
-  <p class="fine foot-note">Textos em português: adaptações demonstrativas, não atribuídas à Bíblia Livre. Capturas históricas da versão 0.3.0 permanecem no idioma original.</p>
   <p class="fine foot-note foot-copy">© 2026 Medite — Criado por John Robert Martins Pereira. Todos os direitos reservados sobre os elementos originais do projeto, respeitadas as licenças de terceiros.</p>
  </div>
 </footer>
 
 <script src="assets/js/config.js" defer></script>
-<script src="assets/js/medite-data.js" defer></script>
 <script src="assets/js/qr.js" defer></script>
 <script src="assets/js/site.js" defer></script>
-<script src="assets/js/download.js" defer></script>
 <script src="assets/js/i18n.js" defer></script>
-<script src="assets/js/medite-demo.js" defer></script>
 <script src="assets/js/pix.js" defer></script>
 </body>
 </html>

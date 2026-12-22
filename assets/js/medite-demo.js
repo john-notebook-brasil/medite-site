@@ -24,7 +24,7 @@ function versesOf(b, c) { return verses.filter(function (v) { return v.book === 
 function neighbor(i, d, n) { return ((i + d) % n + n) % n; } // navegação circular
 function avatarImg(id, pose, label) { // avatares otimizados / Cruz como símbolo
   if (id === 'cruz') return '<span class="holy-cross" role="img" aria-label="' + esc(label) + '">✝</span>';
-  return '<img class="character ' + pose + '" src="assets/avatars/' + id + '-' + pose + '-192.webp" draggable="false" alt="' + esc(label) + '">';
+  return '<img class="character ' + pose + '" src="/assets/avatars/' + id + '-' + pose + '-192.webp" draggable="false" alt="' + esc(label) + '">';
 }
 
 /* ---------- Geometria do layout F2 (escala 1) ---------- */
