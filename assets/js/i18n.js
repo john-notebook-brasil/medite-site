@@ -397,8 +397,8 @@ Object.assign(translations,{
  "Personagens de Abraão a João acompanham a leitura; Jesus nunca é representado em imagem.": "Characters from Abraham to John accompany your reading; Jesus is never depicted in images.",
  "Dúvidas, sugestões ou suporte? Fale com o Medite.": "Questions, suggestions or support? Contact Medite.",
  "Medite — início": "Medite — home",
- "O aplicativo para Android é distribuído pelo Google Play, que pode processar dados técnicos necessários para a instalação e as atualizações, segundo sua própria política de privacidade.": "The Android app is distributed through Google Play, which may process technical data needed for installation and updates under its own privacy policy.",
- "O Medite para Android é oferecido gratuitamente pelo Google Play. Instale e receba atualizações pela loja.": "Medite for Android is offered free of charge through Google Play. Install it and receive updates through the store.",
+ "O aplicativo para Android será distribuído pelo Google Play, que poderá processar dados técnicos necessários para a instalação e as atualizações, segundo sua própria política de privacidade.": "The Android app will be distributed through Google Play, which may process technical data needed for installation and updates under its own privacy policy.",
+ "O Medite para Android será oferecido gratuitamente pelo Google Play. Depois do lançamento, instale e receba atualizações pela loja.": "Medite for Android will be offered free of charge through Google Play. After launch, install it and receive updates through the store.",
  "Tela Hoje do Medite para celular, com o versículo do dia em arte": "Medite phone app Today screen, with the verse of the day as art"
 });
 function clean(s){return String(s).replace(/\s+/g,' ').trim()}

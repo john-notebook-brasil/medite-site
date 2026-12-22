@@ -27,6 +27,9 @@
 .opcao .selo{font-size:12px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:999px;padding:3px 10px;visibility:hidden}
 .opcao.sugerida .selo{visibility:visible}
 .opcao-ico{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--bg2);font-size:30px}
+.opcao-ico img{border-radius:14px}
+.opcao-ico img[src*="celular"]{width:64px;height:64px;border-radius:16px}
+.opcao-ico img[src*="medite-logo"]{border-radius:50%}
 .btn-off{background:var(--bg2);color:var(--mute);border-color:var(--line);cursor:default}
 @media (max-width:820px){.escolha{grid-template-columns:1fr}}
 .prints{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory}
