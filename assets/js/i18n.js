@@ -371,6 +371,36 @@ Object.assign(translations,{
   "O aplicativo para Android pode pedir permissão para notificações e alarmes, para os lembretes chegarem nos horários escolhidos, e para a câmera, usada só quando a pessoa decide tirar uma foto para o fundo de uma arte; a foto fica no celular. Ele salva na galeria apenas a arte que a pessoa pediu para salvar e, para escolher uma foto, usa o seletor do próprio Android, vendo apenas a foto escolhida.": "The Android app may ask for permission to show notifications and set alarms, so reminders arrive at the chosen times, and for the camera, used only when the person chooses to take a photo as an art background; the photo stays on the phone. It saves to the gallery only the art the person asked to save and, to choose a photo, it uses Android's own picker, seeing only the chosen photo.",
   "Quando a pessoa toca em compartilhar ou adiciona figurinhas ao WhatsApp, a imagem é entregue ao aplicativo escolhido por ela; a partir daí vale a política de privacidade desse aplicativo. O Medite para Android pode ser usado por pessoas de todas as idades e não coleta dados de ninguém, inclusive de crianças.": "When the person taps share or adds stickers to WhatsApp, the image is handed to the app they chose; from then on, that app's privacy policy applies. Medite for Android can be used by people of all ages and collects no data from anyone, including children."
 });
+/* Home with Windows and phone doors, 21/12/2026. */
+Object.assign(translations,{
+ "Para Windows": "For Windows",
+ "Para celular": "For phones",
+ "Aplicativo cristão gratuito": "Free Christian app",
+ "O Medite leva a Palavra de Deus para a sua rotina: no computador, de forma leve e discreta, e no celular, com versículos em artes para compartilhar com quem você ama.": "Medite brings God's Word into your routine: on your computer, in a light and discreet way, and on your phone, with verses in art to share with the people you love.",
+ "Disponível na Microsoft Store": "Available in the Microsoft Store",
+ "Medite para Windows": "Medite for Windows",
+ "Um pequeno avatar fica no canto da tela e abre a meditação quando você quiser, com a Bíblia, leitura em voz alta e anotações no seu computador.": "A small avatar sits in the corner of your screen and opens the meditation whenever you want, with the Bible, read aloud and notes on your computer.",
+ "Conhecer o Medite para Windows": "Explore Medite for Windows",
+ "Em breve no Google Play": "Coming soon to Google Play",
+ "Medite para celular": "Medite for phones",
+ "Um versículo por dia em artes prontas para enviar no WhatsApp, editor de artes, figurinhas, temas com personagens bíblicos e a Bíblia completa, sem cadastro.": "A verse a day in art ready to send on WhatsApp, an art editor, stickers, topics with Bible characters and the full Bible, with no sign-up.",
+ "Conhecer o Medite para celular": "Explore Medite for phones",
+ "Baixar o Medite": "Download Medite",
+ "Escolha a versão para o seu aparelho: Windows ou celular Android.": "Choose the version for your device: Windows or Android phone.",
+ "Escolher e baixar": "Choose and download",
+ "O Medite nasceu do desejo de lembrar a Palavra de Deus no meio do trabalho, dos estudos e das tarefas do dia. No computador, ele fica discreto no canto da tela; no celular, traz um versículo por dia para ler, meditar e compartilhar.": "Medite was born from the desire to remember God's Word in the middle of work, study and daily tasks. On the computer, it stays discreetly in the corner of the screen; on the phone, it brings a verse a day to read, meditate on and share.",
+ "Os aplicativos são e continuarão gratuitos. Não há assinatura, compras nem recursos bloqueados. As contribuições, totalmente voluntárias, ajudam a manter o desenvolvimento.": "The apps are and will remain free. There are no subscriptions, purchases or locked features. Entirely voluntary contributions help sustain development.",
+ "Sem conta e sem rastreamento; o que é seu fica no seu aparelho.": "No account and no tracking; what is yours stays on your device.",
+ "Versículos e leitura da Bíblia funcionam sem internet.": "Verses and Bible reading work without internet.",
+ "Feito para compartilhar.": "Made to share.",
+ "Leve a Palavra a quem você ama, quando você quiser.": "Take the Word to the people you love, whenever you want.",
+ "Personagens de Abraão a João acompanham a leitura; Jesus nunca é representado em imagem.": "Characters from Abraham to John accompany your reading; Jesus is never depicted in images.",
+ "Dúvidas, sugestões ou suporte? Fale com o Medite.": "Questions, suggestions or support? Contact Medite.",
+ "Medite — início": "Medite — home",
+ "O aplicativo para Android será distribuído pelo Google Play, que poderá processar dados técnicos necessários para a instalação e as atualizações, segundo sua própria política de privacidade.": "The Android app will be distributed through Google Play, which may process technical data needed for installation and updates under its own privacy policy.",
+ "O Medite para Android será oferecido gratuitamente pelo Google Play. Depois do lançamento, instale e receba atualizações pela loja.": "Medite for Android will be offered free of charge through Google Play. After launch, install it and receive updates through the store.",
+ "Tela Hoje do Medite para celular, com o versículo do dia em arte": "Medite phone app Today screen, with the verse of the day as art"
+});
 function clean(s){return String(s).replace(/\s+/g,' ').trim()}
 function textTranslate(t){
  var key=clean(t), r=translations[key];
@@ -410,11 +440,12 @@ if(window.MEDITE_DATA&&Array.isArray(window.MEDITE_DATA.verses)){
 }
 
 translate(document.body);
-document.title=location.pathname.endsWith('/legal.html')?'Medite — Privacy, terms, and credits':'Medite — A moment with God, even on your busiest days';
-document.querySelector('meta[name="description"]')?.setAttribute('content','Medite is a free Christian app for Windows with offline Scripture, gentle reminders, and private notes.');
+var pageTitleEn=document.documentElement.getAttribute('data-title-en'),pageDescEn=document.documentElement.getAttribute('data-desc-en');
+document.title=pageTitleEn?pageTitleEn:location.pathname.endsWith('/legal.html')?'Medite — Privacy, terms, and credits':'Medite — A moment with God, even on your busiest days';
+document.querySelector('meta[name="description"]')?.setAttribute('content',pageDescEn||'Medite is a free Christian app for Windows with offline Scripture, gentle reminders, and private notes.');
 document.querySelector('meta[property="og:locale"]')?.setAttribute('content','en_US');
 document.querySelector('meta[property="og:title"]')?.setAttribute('content','Medite — A moment with God');
-document.querySelector('meta[property="og:description"]')?.setAttribute('content','Free Christian app for Windows with offline Bible reading and daily moments of reflection.');
+document.querySelector('meta[property="og:description"]')?.setAttribute('content',pageDescEn||'Free Christian app for Windows with offline Bible reading and daily moments of reflection.');
 var observer=new MutationObserver(function(mutations){
  var pending=new Set();mutations.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)pending.add(n);else if(n.nodeType===3&&n.parentElement)pending.add(n.parentElement)})});
  observer.disconnect();pending.forEach(translate);observer.observe(document.body,{childList:true,subtree:true});
