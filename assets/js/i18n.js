@@ -384,7 +384,8 @@ Object.assign(translations,{
  "Medite para Windows": "Medite for Windows",
  "Um pequeno avatar fica no canto da tela e abre a meditação quando você quiser, com a Bíblia, leitura em voz alta e anotações no seu computador.": "A small avatar sits in the corner of your screen and opens the meditation whenever you want, with the Bible, read aloud and notes on your computer.",
  "Conhecer o Medite para Windows": "Explore Medite for Windows",
- "Em breve no Google Play": "Coming soon to Google Play",
+ "Disponível no Google Play": "Available on Google Play",
+ "Abrir no Google Play": "Open in Google Play",
  "Medite para celular": "Medite for phones",
  "Um versículo por dia em artes prontas para enviar no WhatsApp, editor de artes, figurinhas, temas com personagens bíblicos e a Bíblia completa, sem cadastro.": "A verse a day in art ready to send on WhatsApp, an art editor, stickers, topics with Bible characters and the full Bible, with no sign-up.",
  "Conhecer o Medite para celular": "Explore Medite for phones",
@@ -400,8 +401,8 @@ Object.assign(translations,{
  "Personagens de Abraão a João acompanham a leitura; Jesus nunca é representado em imagem.": "Characters from Abraham to John accompany your reading; Jesus is never depicted in images.",
  "Dúvidas, sugestões ou suporte? Fale com o Medite.": "Questions, suggestions or support? Contact Medite.",
  "Medite — início": "Medite — home",
- "O aplicativo para Android será distribuído pelo Google Play, que poderá processar dados técnicos necessários para a instalação e as atualizações, segundo sua própria política de privacidade.": "The Android app will be distributed through Google Play, which may process technical data needed for installation and updates under its own privacy policy.",
- "O Medite para Android será oferecido gratuitamente pelo Google Play. Depois do lançamento, instale e receba atualizações pela loja.": "Medite for Android will be offered free of charge through Google Play. After launch, install it and receive updates through the store.",
+ "O aplicativo para Android é distribuído pelo Google Play, que pode processar dados técnicos necessários para a instalação e as atualizações, segundo sua própria política de privacidade.": "The Android app is distributed through Google Play, which may process technical data needed for installation and updates under its own privacy policy.",
+ "O Medite para Android é oferecido gratuitamente pelo Google Play. Instale e receba atualizações pela loja.": "Medite for Android is offered free of charge through Google Play. Install it and receive updates through the store.",
  "Tela Hoje do Medite para celular, com o versículo do dia em arte": "Medite phone app Today screen, with the verse of the day as art"
 });
 function clean(s){return String(s).replace(/\s+/g,' ').trim()}
